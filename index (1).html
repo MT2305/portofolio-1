@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Talaat Hassan — Mechanical Design Engineer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0a0a0f; color: #e8e8e8; scroll-behavior: smooth; }
+
+  nav {
+    position: sticky; top: 0;
+    background: rgba(10,10,15,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+    padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center; z-index: 100;
+  }
+  .nav-logo { font-size: 15px; font-weight: 500; color: #fff; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .nav-links a:hover { color: #fff; }
+
+  .hero {
+    min-height: 88vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 5rem 3rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(83,74,183,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-size: 12px; font-weight: 500; color: #534AB7;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 1.5rem; padding: 6px 14px;
+    border: 0.5px solid rgba(83,74,183,0.4); border-radius: 20px; display: inline-block;
+  }
+  .hero h1 { font-size: 52px; font-weight: 500; color: #fff; line-height: 1.1; margin-bottom: 1rem; }
+  .hero h1 span { color: #534AB7; }
+  .hero-sub { font-size: 17px; color: rgba(255,255,255,0.45); max-width: 480px; line-height: 1.7; margin-bottom: 2.5rem; }
+  .hero-btns { display: flex; gap: 1rem; }
+  .btn-primary { padding: 12px 28px; background: #534AB7; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+  .btn-primary:hover { background: #3C3489; }
+  .btn-secondary { padding: 12px 28px; background: transparent; color: rgba(255,255,255,0.6); border: 0.5px solid rgba(255,255,255,0.15); border-radius: 8px; font-size: 14px; cursor: pointer; transition: all 0.2s; }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.35); color: #fff; }
+
+  .stats-bar { display: flex; gap: 3rem; padding: 2rem 3rem; border-top: 0.5px solid rgba(255,255,255,0.06); border-bottom: 0.5px solid rgba(255,255,255,0.06); flex-wrap: wrap; }
+  .stat-num { font-size: 28px; font-weight: 500; color: #fff; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+  section { padding: 4rem 3rem; }
+  .section-title { font-size: 11px; font-weight: 500; color: #534AB7; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .section-heading { font-size: 28px; font-weight: 500; color: #fff; margin-bottom: 2.5rem; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-card {
+    background: #0d0d14;
+    border: 0.5px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .project-card:hover { border-color: rgba(83,74,183,0.4); transform: translateY(-2px); }
+
+  .project-img {
+    width: 100%; height: 200px;
+    object-fit: cover;
+    display: block;
+    background: #111118;
+  }
+  .project-img-placeholder {
+    width: 100%; height: 200px;
+    background: linear-gradient(135deg, #111118, #0d0d1a);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px;
+  }
+
+  .project-body { padding: 1.25rem; }
+  .project-title { font-size: 15px; font-weight: 500; color: #fff; margin-bottom: 0.5rem; }
+  .project-desc { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.6; margin-bottom: 1rem; }
+  .project-tag { font-size: 11px; padding: 3px 10px; background: rgba(83,74,183,0.12); color: #7F77DD; border-radius: 20px; display: inline-block; }
+
+  .delete-btn {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(0,0,0,0.6); border: 0.5px solid rgba(255,60,60,0.3);
+    color: rgba(255,100,100,0.7); border-radius: 6px;
+    width: 28px; height: 28px; font-size: 13px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; opacity: 0;
+  }
+  .project-card:hover .delete-btn { opacity: 1; }
+  .delete-btn:hover { background: rgba(255,60,60,0.3); color: #ff6060; }
+
+  .add-project-btn {
+    width: 100%; padding: 14px;
+    background: rgba(83,74,183,0.07);
+    border: 0.5px dashed rgba(83,74,183,0.3);
+    border-radius: 10px; color: #7F77DD;
+    font-size: 14px; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .add-project-btn:hover { background: rgba(83,74,183,0.14); border-color: rgba(83,74,183,0.5); color: #AFA9EC; }
+
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75); z-index: 200;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal { background: #13131c; border: 0.5px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 2rem; width: 440px; max-width: 90vw; }
+  .modal h3 { font-size: 17px; font-weight: 500; color: #fff; margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { font-size: 12px; color: rgba(255,255,255,0.4); display: block; margin-bottom: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .form-group input, .form-group textarea {
+    width: 100%; background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 10px 12px;
+    color: #fff; font-size: 14px; outline: none;
+    transition: border-color 0.2s; font-family: inherit;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: rgba(83,74,183,0.5); }
+  .form-group textarea { resize: vertical; min-height: 75px; }
+  .img-hint { font-size: 11px; color: rgba(255,255,255,0.25); margin-top: 5px; }
+  .modal-btns { display: flex; gap: 10px; justify-content: flex-end; margin-top: 1.5rem; }
+  .modal-cancel { padding: 9px 20px; background: transparent; border: 0.5px solid rgba(255,255,255,0.12); border-radius: 7px; color: rgba(255,255,255,0.5); font-size: 13px; cursor: pointer; }
+  .modal-save { padding: 9px 20px; background: #534AB7; border: none; border-radius: 7px; color: #fff; font-size: 13px; font-weight: 500; cursor: pointer; }
+  .modal-save:hover { background: #3C3489; }
+
+  .project-count { font-size: 13px; color: rgba(255,255,255,0.3); margin-bottom: 1.5rem; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .skill-card { background: rgba(255,255,255,0.03); border: 0.5px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 1.25rem; display: flex; align-items: center; gap: 12px; }
+  .skill-dot { width: 8px; height: 8px; background: #534AB7; border-radius: 50%; flex-shrink: 0; }
+  .skill-name { font-size: 14px; color: rgba(255,255,255,0.7); }
+
+  .contact-box { background: rgba(83,74,183,0.08); border: 0.5px solid rgba(83,74,183,0.2); border-radius: 14px; padding: 3rem; text-align: center; }
+  .contact-box h3 { font-size: 22px; font-weight: 500; color: #fff; margin-bottom: 0.75rem; }
+  .contact-box p { font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 2rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link { padding: 10px 22px; background: rgba(255,255,255,0.05); border: 0.5px solid rgba(255,255,255,0.1); border-radius: 8px; color: rgba(255,255,255,0.6); font-size: 13px; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: all 0.2s; }
+  .contact-link:hover { background: rgba(83,74,183,0.15); border-color: rgba(83,74,183,0.4); color: #fff; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .about-text { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.8; }
+  .about-highlights { display: flex; flex-direction: column; gap: 12px; }
+  .highlight { padding: 1rem 1.25rem; background: rgba(255,255,255,0.03); border-left: 2px solid #534AB7; border-radius: 0 8px 8px 0; font-size: 14px; color: rgba(255,255,255,0.6); }
+  .highlight strong { display: block; color: #fff; font-weight: 500; margin-bottom: 3px; }
+
+  footer { padding: 1.5rem 3rem; border-top: 0.5px solid rgba(255,255,255,0.06); text-align: center; font-size: 12px; color: rgba(255,255,255,0.25); }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 32px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .stats-bar { gap: 1.5rem; }
+    section { padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">MTH</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-tag">Mechanical Design Engineer</div>
+  <h1>Mohamed Talaat<br><span>Hassan</span></h1>
+  <p class="hero-sub">Specialized in 3D mechanical design and engineering solutions using SolidWorks — turning ideas into precise, manufacturable parts.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Projects</button>
+    <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num" id="proj-count">1+</div><div class="stat-label">Projects completed</div></div>
+  <div class="stat"><div class="stat-num">3D</div><div class="stat-label">Modeling & Assembly</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Client satisfaction</div></div>
+  <div class="stat"><div class="stat-num">Freelance</div><div class="stat-label">Available for work</div></div>
+</div>
+
+<section id="about" style="background: rgba(255,255,255,0.015);">
+  <div class="section-title">About me</div>
+  <div class="section-heading">Engineering with precision</div>
+  <div class="about-grid">
+    <p class="about-text">I'm Mohamed Talaat Hassan, a mechanical design engineer with hands-on experience building 3D models, assemblies, and technical drawings using SolidWorks. I focus on creating designs that are functional, manufacturable, and precisely engineered.<br><br>Available for freelance projects — from concept to detailed technical documentation.</p>
+    <div class="about-highlights">
+      <div class="highlight"><strong>3D Modeling</strong>Complex parts and full assemblies in SolidWorks</div>
+      <div class="highlight"><strong>Technical Drawings</strong>Manufacturing-ready 2D drawings with GD&T</div>
+      <div class="highlight"><strong>Design for Manufacturing</strong>Practical designs optimized for production</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-title">Portfolio</div>
+  <div class="section-heading">Featured projects</div>
+  <div class="project-count" id="count-label">Showing 1 project</div>
+  <div class="projects-grid" id="projects-grid"></div>
+  <button class="add-project-btn" onclick="openModal()">+ Add new project</button>
+</section>
+
+<section id="skills" style="background: rgba(255,255,255,0.015);">
+  <div class="section-title">Skills</div>
+  <div class="section-heading">Tools & expertise</div>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-dot"></div><div class="skill-name">SolidWorks</div></div>
+    <div class="skill-card"><div class="skill-dot"></div><div class="skill-name">3D Part Modeling</div></div>
+    <div class="skill-card"><div class="skill-dot"></div><div class="skill-name">Assembly Design</div></div>
+    <div class="skill-card"><div class="skill-dot"></div><div class="skill-name">Technical Drawings</div></div>
+    <div class="skill-card"><div class="skill-dot"></div><div class="skill-name">Sheet Metal</div></div>
+    <div class="skill-card"><div class="skill-dot"></div><div class="skill-name">Weldments</div></div>
+    <div class="skill-card"><div class="skill-dot"></div><div class="skill-name">GD&T</div></div>
+    <div class="skill-card"><div class="skill-dot"></div><div class="skill-name">Design for Manufacturing</div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-box">
+    <h3>Let's work together</h3>
+    <p>Available for freelance mechanical design projects.<br>Get in touch and let's discuss your needs.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:your@email.com">✉️ Email me</a>
+      <a class="contact-link" href="#">💼 LinkedIn</a>
+      <a class="contact-link" href="#">📐 GrabCAD</a>
+      <a class="contact-link" href="#">💬 WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Mohamed Talaat Hassan — Mechanical Design Engineer</footer>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3>Add new project</h3>
+    <div class="form-group">
+      <label>Project title</label>
+      <input type="text" id="inp-title" placeholder="e.g. Gear Assembly Design" />
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="inp-desc" placeholder="Brief description of the project..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Tag / category</label>
+      <input type="text" id="inp-tag" placeholder="e.g. SolidWorks, Assembly, Sheet Metal" />
+    </div>
+    <div class="form-group">
+      <label>Image URL (from imgbb.com)</label>
+      <input type="text" id="inp-img" placeholder="https://i.ibb.co/xxxxx/photo.jpg" />
+      <div class="img-hint">ارفع الصورة على imgbb.com وحط الـ Direct link هنا</div>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeModal()">Cancel</button>
+      <button class="modal-save" onclick="saveProject()">Add project</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const icons = ['⚙️','🔩','📐','🏭','🔧','🛠️','⛏️','🔗'];
+  let projects = [
+    {
+      title: 'Robotic Arm 6DOF',
+      desc: 'A 6 degrees-of-freedom robotic arm designed in SolidWorks. Full 3D assembly with motion analysis and technical drawings.',
+      tag: 'SolidWorks · Assembly',
+      icon: '🦾',
+      img: 'https://i.ibb.co/vCQjvjpH/Screenshot-2026-06-16-202203.png'
+    }
+  ];
+
+  function renderProjects() {
+    const grid = document.getElementById('projects-grid');
+    grid.innerHTML = '';
+    projects.forEach((p, i) => {
+      const card = document.createElement('div');
+      card.className = 'project-card';
+      const imgHTML = p.img
+        ? `<img class="project-img" src="${p.img}" alt="${p.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+        : '';
+      const placeholderStyle = p.img ? 'display:none' : '';
+      card.innerHTML = `
+        <button class="delete-btn" onclick="deleteProject(${i})" title="Remove">✕</button>
+        ${imgHTML}
+        <div class="project-img-placeholder" style="${placeholderStyle}">${p.icon || icons[i % icons.length]}</div>
+        <div class="project-body">
+          <div class="project-title">${p.title}</div>
+          <div class="project-desc">${p.desc}</div>
+          <span class="project-tag">${p.tag}</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+    document.getElementById('proj-count').textContent = projects.length + '+';
+    document.getElementById('count-label').textContent = `Showing ${projects.length} project${projects.length !== 1 ? 's' : ''}`;
+  }
+
+  function deleteProject(i) {
+    projects.splice(i, 1);
+    renderProjects();
+  }
+
+  function openModal() {
+    document.getElementById('modal').classList.add('open');
+    document.getElementById('inp-title').focus();
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    ['inp-title','inp-desc','inp-tag','inp-img'].forEach(id => document.getElementById(id).value = '');
+  }
+
+  function saveProject() {
+    const title = document.getElementById('inp-title').value.trim();
+    if (!title) { document.getElementById('inp-title').focus(); return; }
+    projects.push({
+      title,
+      desc: document.getElementById('inp-desc').value.trim() || 'Project description coming soon.',
+      tag: document.getElementById('inp-tag').value.trim() || 'SolidWorks',
+      icon: icons[projects.length % icons.length],
+      img: document.getElementById('inp-img').value.trim() || ''
+    });
+    closeModal();
+    renderProjects();
+  }
+
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  renderProjects();
+</script>
+
+</body>
+</html>
